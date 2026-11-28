@@ -1,0 +1,20 @@
+### Listar pedidos (ya vienen 3 de ejemplo)
+GET http://localhost:8080/pedidos
+
+### Crear pedido SIN descuento (menos de 12)
+POST http://localhost:8080/pedidos
+Content-Type: application/json
+
+{"producto": "cafe", "cantidad": 3, "precioUnitario": 2.50}
+
+### Crear pedido CON 10% de descuento (12 o más)
+POST http://localhost:8080/pedidos
+Content-Type: application/json
+
+{"producto": "cafe", "cantidad": 12, "precioUnitario": 2.50}
+
+### Pedido inválido: cantidad 0 -> 400 Bad Request
+POST http://localhost:8080/pedidos
+Content-Type: application/json
+
+{"producto": "cafe", "cantidad": 0, "precioUnitario": 2.50}
